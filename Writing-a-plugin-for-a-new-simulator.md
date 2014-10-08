@@ -9,4 +9,4 @@ The Controller library does not communicate with the simulator, it has its own i
         libLinks.so
 
 
-If `Locomotion` communicates with a new simulator, only the source files for 'libLinksPlugin.so' ('control_<simulator_name>.cpp') must be re-written.
+If `Locomotion` communicates with a new simulator, only the source files for `libLinksPlugin.so` (`control_<simulator_name>.cpp`) must be re-written.
