@@ -1,7 +1,9 @@
 Welcome to the Locomotion wiki!
 
-the ${home} directory is the repo base directory
-Locomotion/
+the `${home}` directory is the repo base directory
 
-The ${build} directory is: 
-${home}/Example/Quadruped/
+    Locomotion
+
+The `${build}` directory is: 
+
+    ${home}/Example/Quadruped
