@@ -1,9 +1,3 @@
-Welcome to the Locomotion wiki!
+Welcome to the Pacer wiki!
 
-the `${home}` directory is the repo base directory
-
-    Locomotion
-
-The `${build}` directory is: 
-
-    ${home}/Example/Quadruped
+Pacer is an open sourced project for legged robot locomotion and control.  This wiki is designed to acquaint users with the basics of how to use the software and how to extend the existing code for their own use.
