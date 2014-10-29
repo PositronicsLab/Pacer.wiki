@@ -1,27 +1,31 @@
 all code is assumed to be run from the repo base directory `Pacer`.
-all models are found in `MODELS`
-all init XMLs are found in `INIT`
 
-when a model is loaded into `Moby` with in Moby with this controller you need to use the same model between Moby and the controller.
+all robot models can be found in `MODELS`
 
-The controller does NOT get the model from Moby.
+all XMLs used to import settings into Pacer are found in `INIT`
 
-in order to run:
+# Robot Models
+`Pacer` does NOT get the model from the simulator via the plugin, instead it must be pointed to the same model that it is being asked to control.
 
-    moby-driver -p=libLinksPlugin.so MODELS/<robot_name>.xml
+Supported model formats:
+*  SDF 
+   *  see `MODELS/atlas.xml` and `MODELS/atlas.sdf`
+*  XML (Moby-only syntax)
+   *  see `MODELS/links1.xml`
+`Pacer` must import an xml to parse a robot model even if it is SDF (see `MODELS/atlas.xml`) all model data however is stored in (`MODELS/atlas.sdf`) in this case.
 
-you will also need to set the value for the `robot` tag in `INIT/startup.xml` to `<robot_name>`
+# Init Files
+`Pacer` will first parse file `INIT/startup.xml` where we specify the name of the robot that `Pacer` will import.
 
+`<robot type="string">`robot\_name`</robot>`
 
-The controller will always read:
+`Pacer` will then import settings:
 
-general startup file `startup.xml` in the `INIT` directory 
+`INIT/startup-`robot_name`.xml`
 
-The robot tag will inform it to look for the startup and model file for `<robot_name>`:
+and robot model
 
-robot-specific startup file: `startup-<robot_name>.xml` in the `${build}/INIT` directory 
+`MODELS/`robot_name`.xml`
 
-robot model: `<robot_name>.xml` in the `MODELS` directory
-
-
-`startup-<robot_name>.xml` contains all robot-specific information the plugin needs to control the `<robot_name>.xml` model.
+if an imported setting does not exist, `Pacer` will throw a `CVarUtils::CVarException::CVarNonExistant` exception.
+All possible settings are thus already present in the init files. (see `INIT/setup-*.xml`)
