@@ -9,10 +9,10 @@ all XMLs used to import settings into Pacer are found in `INIT`
 
 Supported model formats:
 *  SDF 
-   *  see `MODELS/atlas.xml` and `MODELS/atlas.sdf`
+   *  see `MODELS/atlas.xml` and `MODELS/atlas_simple_shapes.sdf`
 *  XML (Moby-only syntax)
    *  see `MODELS/links1.xml`
-`Pacer` must import an xml to parse a robot model even if it is SDF (see `MODELS/atlas.xml`) all model data however is stored in (`MODELS/atlas.sdf`) in this case.
+`Pacer` must import an xml to parse a robot model even if it is SDF (see `MODELS/atlas.xml`) all model data however is stored in (`MODELS/atlas_simple_shapes.sdf`) in this case.
 
 # Init Files
 `Pacer` will first parse file `INIT/startup.xml` where we specify the name of the robot that `Pacer` will import.
