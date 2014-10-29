@@ -5,7 +5,7 @@ use cmake to configure the project with default settings (there are some additio
 make `Pacer` and ensure that both `libPacerPlugin.so` and `libPacer.(dylib/so)` built properly
 
 ## R. Links Demo
-ensure that the `robot` in `init/startup.xml` is set to `<robot type="string">links</robot>`
+ensure that the `robot` in `INIT/startup.xml` is set to `<robot type="string">links</robot>`
 
 then in the project base directory run:
 
@@ -15,13 +15,13 @@ this should start the robot `R. Links` walking on a plane in Moby with visualiza
 
 The robot `MODELS/links.xml` in Moby is being controlled by `Pacer` which has imported setting from:
 
-*   MODELS/links.xml (model)
-*   init/startup.xml (generic settings file)
-*   init/startup-links.xml (robot-specific settings file)
+*   `MODELS/links.xml` (model)
+*   `INIT/startup.xml` (generic settings file)
+*   `INIT/startup-links.xml` (robot-specific settings file)
 
 ## Atlas Legs Demo
 
-ensure that the `robot` in `init/startup.xml` is set to `<robot type="string">atlas</robot>`
+ensure that the `robot` in `INIT/startup.xml` is set to `<robot type="string">atlas</robot>`
 
 then in the project base directory run:
 
@@ -31,8 +31,8 @@ this should start the biped walking on a plane in Moby with visualization turned
 
 The robot `MODELS/atlas.xml` in Moby is being controlled by `Pacer` which has imported setting from:
 
-*   MODELS/atlas.xml (model for Pacer and Moby)
-*   MODELS/atlas_simple_shapes.sdf (actual robot model)
-*   init/startup.xml (generic settings file)
-*   init/startup-atlas.xml (robot-specific settings file)
+*   `MODELS/atlas.xml` (model for Pacer and Moby)
+*   `MODELS/atlas_simple_shapes.sdf` (actual robot model)
+*   `INIT/startup.xml` (generic settings file)
+*   `INIT/startup-atlas.xml` (robot-specific settings file)
 
