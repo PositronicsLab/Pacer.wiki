@@ -31,8 +31,8 @@ this should start the biped walking on a plane in Moby with visualization turned
 
 The robot `MODELS/atlas.xml` in Moby is being controlled by `Pacer` which has imported setting from:
 
-*   `MODELS/atlas.xml` (model for Pacer and Moby)
-*   `MODELS/atlas_simple_shapes.sdf` (actual robot model)
+*   `MODELS/atlas.xml` (points Pacer and Moby to SDF model file)
+*   `MODELS/atlas_simple_shapes.sdf` (robot model)
 *   `INIT/startup.xml` (generic settings file)
 *   `INIT/startup-atlas.xml` (robot-specific settings file)
 
