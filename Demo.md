@@ -5,7 +5,7 @@ use cmake to configure the project with default settings (there are some additio
 make `Pacer` and ensure that both `libPacerPlugin.so` and `libPacer.(dylib/so)` built properly
 
 ## R. Links Demo
-ensure that the `robot` in `INIT/startup.xml` is set to `<robot type="string">links</robot>`
+ensure that the `robot` tag in `INIT/startup.xml` is set to `<robot type="string">links</robot>`
 
 then in the project base directory run:
 
@@ -21,7 +21,7 @@ The robot `MODELS/links.xml` in Moby is being controlled by `Pacer` which has im
 
 ## Atlas Legs Demo
 
-ensure that the `robot` in `INIT/startup.xml` is set to `<robot type="string">atlas</robot>`
+ensure that the `robot` tag in `INIT/startup.xml` is set to `<robot type="string">atlas</robot>`
 
 then in the project base directory run:
 
