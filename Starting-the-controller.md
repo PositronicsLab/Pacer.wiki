@@ -5,7 +5,7 @@ all robot models can be found in `MODELS`
 all XMLs used to import settings into Pacer are found in `INIT`
 
 # Robot Models
-`Pacer` does NOT get the model from the simulator via the plugin, instead it must be pointed to the same model that it is being asked to control.
+`Pacer` does **not** get its models from the `Moby` simulator via the plugin. Instead, it must be pointed to the same model that it is being asked to control.
 
 Supported model formats:
 *  SDF 
