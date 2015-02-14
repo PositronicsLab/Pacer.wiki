@@ -18,7 +18,6 @@ The following dependences must be installed on your system:
 
 *Gazebo*:  https://gazebosim.org  (if you want to simulate the robot in *Gazebo*)
 
-##### For console:
 *GLConsole*:   https://github.com/arpg/GLConsole.git  (if you want a handy console to change Pacer as the robot/simulation runs)
 
 
