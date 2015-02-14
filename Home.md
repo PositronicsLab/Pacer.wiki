@@ -9,14 +9,14 @@ The following dependences must be installed on your system:
 #### Required:
 Boost:   http://www.boost.org/
 
-Ravelin: https://github.com/PositronicsLab/Ravelin
+Ravelin: https://github.com/PositronicsLab/Ravelin  (does transformations between poses and linear algebra)
 
 CVars:   in package: https://github.com/arpg/GLConsole.git
 
 #### Optional:
-Moby:    https://github.com/PositronicsLab/Moby
+*Moby*:    https://github.com/PositronicsLab/Moby  (if you want to simulate the robot in *Moby*)
 
-Gazebo:  https://gazebosim.org
+*Gazebo*:  https://gazebosim.org  (if you want to simulate the robot in *Gazebo*)
 
 ##### For console:
 GLConsole:   https://github.com/arpg/GLConsole.git
