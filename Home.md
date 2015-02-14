@@ -8,11 +8,14 @@ The following dependences must be installed on your system:
 
 #### Required:
 Boost:   http://www.boost.org/
+
 Ravelin: https://github.com/PositronicsLab/Ravelin
+
 CVars:   in package: https://github.com/arpg/GLConsole.git
 
 #### Optional:
 Moby:    https://github.com/PositronicsLab/Moby
+
 Gazebo:  https://gazebosim.org
 
 ##### For console:
