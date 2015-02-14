@@ -1,11 +1,10 @@
-all code is assumed to be run from the repo base directory `Pacer`.
 
-all robot models can be found in `MODELS`
+Existing models of robots can be found in the `models` directory
 
-all XMLs used to import settings into Pacer are found in `INIT`
+all XML used to import settings into Pacer are found in `INIT`
 
 # Robot Models
-`Pacer` does **not** get its models from the `Moby` simulator via the plugin. Instead, it must be pointed to the same model that it is being asked to control.
+*Pacer* does **not** get its models from the `Moby` or `Gazebo` simulators. Instead, *Pacer* needs to be pointed to an XML file describing the model to control.
 
 Supported model formats:
 *  SDF 
