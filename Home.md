@@ -7,11 +7,11 @@ This wiki is designed to acquaint users with the basics of how to use the softwa
 The following dependences must be installed on your system:
 
 #### Required:
-Boost:   http://www.boost.org/
+*Boost*:   http://www.boost.org/
 
-Ravelin: https://github.com/PositronicsLab/Ravelin  (does transformations between poses and linear algebra)
+*Ravelin*: https://github.com/PositronicsLab/Ravelin  (does transformations between poses and linear algebra)
 
-CVars:   in package: https://github.com/arpg/GLConsole.git
+*CVars*:   in package: https://github.com/arpg/GLConsole.git
 
 #### Optional:
 *Moby*:    https://github.com/PositronicsLab/Moby  (if you want to simulate the robot in *Moby*)
@@ -19,7 +19,7 @@ CVars:   in package: https://github.com/arpg/GLConsole.git
 *Gazebo*:  https://gazebosim.org  (if you want to simulate the robot in *Gazebo*)
 
 ##### For console:
-GLConsole:   https://github.com/arpg/GLConsole.git
+*GLConsole*:   https://github.com/arpg/GLConsole.git  (if you want a handy console to change Pacer as the robot/simulation runs)
 
 
 
