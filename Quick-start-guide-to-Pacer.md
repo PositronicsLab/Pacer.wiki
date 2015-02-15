@@ -15,9 +15,9 @@ see descriptions of these variables [here]
 
 ## Quick-start guide for *Pacer* using *Gazebo*
 
-   $ export GAZEBO_MODELS_PATH=${GAZEBO_MODELS_PATH}:<path_to_Pacer>/example/models
-   $ export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:<path_to_Pacer>/build
-   $ gzserver <path_to_Pacer>/example/models/links/links.world
+    $ export GAZEBO_MODELS_PATH=${GAZEBO_MODELS_PATH}:<path_to_Pacer>/example/models
+    $ export GAZEBO_PLUGIN_PATH=${GAZEBO_PLUGIN_PATH}:<path_to_Pacer>/build
+    $ gzserver <path_to_Pacer>/example/models/links/links.world
 
 The gazebo `.world` file tells gazebo to launch the *links* robot from the `<path_to_Pacer>/example/models/links` directory, then the `<path_to_Pacer>/example/models/links/model.sdf` file then tells *Gazebo* to use the `libPacerGazeboPlugin.so` to control the robot.  
 
