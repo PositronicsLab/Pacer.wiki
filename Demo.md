@@ -1,38 +1,64 @@
+## Quick start to using Pacer
 Ensure the required dependencies are installed on your system (preferably with `OSG` enabled for `Moby`)
 
-use cmake to configure the project with default settings (there are some addition build options accessible in `ccmake`)
+use cmake to configure the project with default settings (there are some additional build options accessible in `ccmake`)
 
-make `Pacer` and ensure that both `libPacerPlugin.so` and `libPacer.(dylib/so)` built properly
+Ensure that all parts of `Pacer` built properly.
+## Setup
 
-## R. Links Demo
-ensure that the `robot` tag in `INIT/startup.xml` is set to `<robot type="string">links</robot>`
+in the project base directory, run:
 
-then in the project base directory run:
+`source setup.sh`
 
-`moby-driver -r -s=0.001 -p=`\<build directory\>`/libPacerPlugin.so MODELS/links.xml`
+This will point `Gazebo` and `Pacer` to the models and build directories.  `setup.sh` sets environment vars:
+*     `PACER_MODEL_PATH` points to model directories where `Pacer` will import the robot kinematic and inertial information (`Pacer` does NOT get model information from the simulator)
+*     `PACER_PLUGIN_PATH` points to the directory where the control plugins have been built
+*     `GAZEBO_MODEL_PATH` 
+*     `GAZEBO_PLUGIN_PATH` where the gazebo model plugin `libPacerGazeboPlugin.so` has been built
 
-this should start the robot `R. Links` walking on a plane in Moby with visualization turned on.
+## R. Links (Quadruped) Demo
+navigate to directory:
 
-The robot `MODELS/links.xml` in Moby is being controlled by `Pacer` which has imported setting from:
+`$PACER_MODEL_PATH/links`
 
-*   `MODELS/links.xml` (model)
-*   `INIT/startup.xml` (generic settings file)
-*   `INIT/startup-links.xml` (robot-specific settings file)
+to run Pacer in `Gazebo`:
 
-## Atlas Legs Demo
+`$  gazebo links.world`
 
-ensure that the `robot` tag in `INIT/startup.xml` is set to `<robot type="string">atlas</robot>`
+this will start the robot `R. Links` walking on a ground plane in `Gazebo` with visualization turned on.  To run without visualization use: `gzsever links.world` and view with `gzclient`.
 
-then in the project base directory run:
+to run Pacer in `Moby`:
 
-`moby-driver -r -s=0.001 -p=`\<build directory\>`/libPacerPlugin.so MODELS/atlas.xml`
+`$  moby-driver -r -s=0.001 -p=$PACER_HOME/build/example/interfaces/libPacerMobyPlugin.so model.xml`
 
-this should start the biped walking on a plane in Moby with visualization turned on.
+OR
 
-The robot `MODELS/atlas.xml` in Moby is being controlled by `Pacer` which has imported setting from:
+`$  moby-driver -r -s=0.001 -p=$GAZEBO_PLUGIN_PATH/libPacerMobyPlugin.so model.xml`
 
-*   `MODELS/atlas.xml` (points Pacer and Moby to SDF model file)
-*   `MODELS/atlas_simple_shapes.sdf` (robot model)
-*   `INIT/startup.xml` (generic settings file)
-*   `INIT/startup-atlas.xml` (robot-specific settings file)
+this will start the robot `R. Links` walking on a plane in Moby with visualization turned on.
 
+REQUIRED: `Pacer` will read the file `./vars.xml` in the working directory on startup.  This file sets parameters in all controller plugins, as well as telling `Pacer` which plugins to load. 
+
+## Biped
+
+navigate to directory:
+
+`$PACER_MODEL_PATH/atlas`
+
+to run Pacer in `Gazebo`:
+
+`$ gazebo links.world`
+
+this will start `Atlas` walking on a ground plane in `Gazebo` with visualization turned on.  To run without visualization use: `gzsever links.world` and view with `gzclient`.
+
+to run Pacer in `Moby`:
+
+`$  moby-driver -r -s=0.001 -p=$PACER_HOME/build/example/interfaces/libPacerMobyPlugin.so model.xml`
+
+OR
+
+`$  moby-driver -r -s=0.001 -p=$GAZEBO_PLUGIN_PATH/libPacerMobyPlugin.so model.xml`
+
+this will start the robot `Atlas` walking on a plane in Moby with visualization turned on.
+
+REQUIRED: `Pacer` will read the file `./vars.xml` in the working directory on startup.  This file sets parameters in all controller plugins, as well as telling `Pacer` which plugins to load. 
