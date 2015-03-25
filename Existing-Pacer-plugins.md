@@ -3,6 +3,8 @@
 * **control**: set to _true_ to ...
 * **priority**: 
 
+### Existing Pacer plugins
+
 #### drive-robot
 
 This plugin allows one to drive a robot using (dx,dy,dtheta) commands or using waypoints. 
