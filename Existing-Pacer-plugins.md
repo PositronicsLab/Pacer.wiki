@@ -1,7 +1,6 @@
 ### Variables common to all Pacer plugins
-* **real-time-factor**: set to 1.0 to run at the same rate 
-* **control**: set to _true_ to ...
-* **priority**: 
+* **real-time-factor**: set to 1 to run at the same rate as a controller (maximum update rate); set to 2 to run every other controller update, etc. 
+* **priority**: an integer value (from 0 to 10), prioritization given to smaller integers. Plugins with higher priorities are run first; plugins with identical priorities are run asynchronously in a nondeterministic ordering.
 
 ### Existing Pacer plugins
 
