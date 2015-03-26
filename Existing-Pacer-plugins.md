@@ -13,3 +13,6 @@ Relevant variables:
 * **max-strafe-speed**  
 * **max-turn-speed**
 * **waypoints**: a list of way points in the x,y plane for the robot to move through
+
+Data set:
+* *SE2_command*: the _gait-planner_ plugin  
