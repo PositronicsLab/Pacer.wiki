@@ -15,7 +15,7 @@ The following dependences must be installed on your system:
 
 #### Optional:
 
-*Gazebo*:  https://gazebosim.org  (if you want to simulate the robot in *Gazebo*)
+*Gazebo*:  https://gazebosim.org **Tested on Gazebo 5.1**  (if you want to simulate the robot in *Gazebo*)
 
 ##### For visualization in Moby:
 Open-Scene-Graph: http://www.openscenegraph.org/
