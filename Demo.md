@@ -26,19 +26,19 @@ This will point `Gazebo` and `Pacer` to the models and build directories.  `setu
 
 remember to run:
 
-    >  source /build/dir/setup.sh
+    source /build/dir/setup.sh
 
 then navigate to the demo working directory for a trotting gait:
 
-    >  cd ${PACER_HOME}/Example/Demo/Trot
+    cd ${PACER_HOME}/Example/Demo/Trot
 
 Write the environment paths into the demo XML files: (*NOTE:* this command writes `filename.xml.in` to `filename.xml`)
 
-    >  ${PACER_SCRIPT_PATH}/setup-tests.sh *.in
+    ${PACER_SCRIPT_PATH}/setup-tests.sh *.in
 
 then start *Moby* while pointing at the *Pacer* Moby simulator plugin:
  
-    >  moby-driver -r -s=0.001 -p=${PACER_SIMULATOR_PATH}/libPacerMobyPlugin.so model.xml
+    moby-driver -r -s=0.001 -p=${PACER_SIMULATOR_PATH}/libPacerMobyPlugin.so model.xml
 
 This will start the robot `R. Links` 'trotting' on a plane in the *Moby* simulator with visualization turned on.
 
