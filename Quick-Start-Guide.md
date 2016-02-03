@@ -50,7 +50,7 @@ moby-driver -r -s=0.001 -p=${PACER_SIMULATOR_PATH}/libPacerMobyPlugin.so model.x
 ```
 This will start the robot `R. Links` 'trotting' on a plane in the *Moby* simulator with visualization turned on.
 
-#### starting in Gazebo:
+#### starting in Gazebo: (Tested on Gazebo 5.1)
 
 then start *Gazebo* while pointing at the links world file:
 ```
