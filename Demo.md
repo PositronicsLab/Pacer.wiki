@@ -1,9 +1,14 @@
 ## Quick start to using Pacer
-Ensure the required dependencies are installed on your system (preferably with `OSG` enabled for `Moby`)
+    mkdir release; cd release;
 
-use cmake to configure the project with default settings (there are some additional build options accessible in `ccmake`)
+If [Ravelin](http://positronicslab.github.io/Ravelin/) and [Moby](http://positronicslab.github.io/Moby/) are *installed* on your system:
 
-Ensure that all parts of `Pacer` built properly.
+    cmake ..
+
+otherwise
+
+    cmake -DMOBY_INCLUDE_DIR="/path/to/moby/include" -DMOBY_LIBRARY="/path/to/moby/lib/libMoby.so" -DMOBY_LIBRBRY_DIR="/path/to/moby/lib" -DMOBY_LIBRBRY_DIRS="/path/to/moby/lib" -DRAVELIN_INCLUDE_DIR="/path/to/ravelin/include" -DRAVELIN_LIBRARY="/path/to/ravelin/lib/libRavelin.so" -DRAVELIN_LIBRBRY_DIR="/path/to/ravelin/lib" -DRAVELIN_LIBRBRY_DIRS="/path/to/ravelin/lib" -DUSE_OSG_DISPLAY=ON -DCMAKE_BUILD_TYPE=RELEASE ..;
+
 ## Setup
 
 in the project base directory, run:
@@ -12,53 +17,29 @@ in the project base directory, run:
 
 This will point `Gazebo` and `Pacer` to the models and build directories.  `setup.sh` sets environment vars:
 *     `PACER_MODEL_PATH` points to model directories where `Pacer` will import the robot kinematic and inertial information (`Pacer` does NOT get model information from the simulator)
-*     `PACER_PLUGIN_PATH` points to the directory where the control plugins have been built
-*     `GAZEBO_MODEL_PATH` 
-*     `GAZEBO_PLUGIN_PATH` where the gazebo model plugin `libPacerGazeboPlugin.so` has been built
+*     `PACER_COMPONENT_PATH` points to the directory where the perception, planning, and control (Component) plugins have been built.
+*     `PACER_SIMULATOR_PATH` points to the directory where the simulator (interface) plugins have been built.
+*     `GAZEBO_MODEL_PATH` is a `:` delimited list of paths to where the gazebo models `sdf` and their config files reside.
+*     `GAZEBO_PLUGIN_PATH` is a `:` delimited list of paths to where the gazebo model plugins have been built, including our gazebo plugin: `libPacerGazeboPlugin.so` has been built
 
 ## R. Links (Quadruped) Demo
-navigate to directory:
 
-`$PACER_MODEL_PATH/links`
+remember to run:
 
-to run Pacer in `Gazebo`:
+    >  source /build/dir/setup.sh
 
-`$  gazebo links.world`
+then navigate to the demo working directory for a trotting gait:
 
-this will start the robot `R. Links` walking on a ground plane in `Gazebo` with visualization turned on.  To run without visualization use: `gzsever links.world` and view with `gzclient`.
+    >  cd ${PACER_HOME}/Example/Demo/Trot
 
-to run Pacer in `Moby`:
+Write the environment paths into the demo XML files: (*NOTE:* this command writes `filename.xml.in` to `filename.xml`)
 
-`$  moby-driver -r -s=0.001 -p=$PACER_HOME/build/example/interfaces/libPacerMobyPlugin.so model.xml`
+    >  ${PACER_SCRIPT_PATH}/setup-tests.sh *.in
 
-OR
+then start *Moby* while pointing at the *Pacer* Moby simulator plugin:
+ 
+    >  moby-driver -r -s=0.001 -p=${PACER_SIMULATOR_PATH}/libPacerMobyPlugin.so model.xml
 
-`$  moby-driver -r -s=0.001 -p=$GAZEBO_PLUGIN_PATH/libPacerMobyPlugin.so model.xml`
+This will start the robot `R. Links` 'trotting' on a plane in the *Moby* simulator with visualization turned on.
 
-this will start the robot `R. Links` walking on a plane in Moby with visualization turned on.
-
-REQUIRED: `Pacer` will read the file `./vars.xml` in the working directory on startup.  This file sets parameters in all controller plugins, as well as telling `Pacer` which plugins to load. 
-
-## Biped
-
-navigate to directory:
-
-`$PACER_MODEL_PATH/atlas`
-
-to run Pacer in `Gazebo`:
-
-`$ gazebo links.world`
-
-this will start `Atlas` walking on a ground plane in `Gazebo` with visualization turned on.  To run without visualization use: `gzsever links.world` and view with `gzclient`.
-
-to run Pacer in `Moby`:
-
-`$  moby-driver -r -s=0.001 -p=$PACER_HOME/build/example/interfaces/libPacerMobyPlugin.so model.xml`
-
-OR
-
-`$  moby-driver -r -s=0.001 -p=$GAZEBO_PLUGIN_PATH/libPacerMobyPlugin.so model.xml`
-
-this will start the robot `Atlas` walking on a plane in Moby with visualization turned on.
-
-REQUIRED: `Pacer` will read the file `./vars.xml` in the working directory on startup.  This file sets parameters in all controller plugins, as well as telling `Pacer` which plugins to load. 
+*NOTE:* `Pacer` will read the file `vars.xml` in the working directory on startup.  This file sets parameters in all controller plugins, as well as telling `Pacer` which plugins to load. 
