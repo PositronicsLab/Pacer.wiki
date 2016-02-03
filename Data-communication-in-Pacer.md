@@ -14,7 +14,7 @@ Component plugins do not pass messages (data) to each other.  Instead, each *Com
 
 An example of the data passing system at work: each of the following processes is run in order:
 
-**SENSORS:**
+0. **SENSORS:**
 
   *Writes:* `generalized_value(Robot::position)`, `generalized_value(Robot::velocity)`, `generalized_value(Robot::acceleration)`, `generalized_value(Robot::load)`.
 
@@ -50,7 +50,7 @@ An example of the data passing system at work: each of the following processes i
 
   *Writes:* `generalized_joint_value(Robot::load_goal)`
 
-**Apply commands to SIMULATION:**
+6. **Apply commands to SIMULATION:**
 
   *Reads:* `generalized_value(Robot::load_goal)`.
 
