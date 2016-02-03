@@ -45,7 +45,7 @@ Write the environment paths into the demo XML files: (*NOTE:* this command write
 
 then start *Moby* while pointing at the *Pacer* Moby simulator plugin:
  
-    moby-driver -r -s=0.001 -p=${PACER_SIMULATOR_PATH}/libPacerMobyPlugin.so model.xml
+**Pacer/Example/Demo/Trot$** `moby-driver -r -s=0.001 -p=${PACER_SIMULATOR_PATH}/libPacerMobyPlugin.so model.xml`
 
 This will start the robot `R. Links` 'trotting' on a plane in the *Moby* simulator with visualization turned on.
 
@@ -53,7 +53,7 @@ This will start the robot `R. Links` 'trotting' on a plane in the *Moby* simulat
 
 then start *Gazebo* while pointing at the links world file:
  
-    gazebo ${PACER_MODEL_PATH}/links/model.world
+**Pacer/Example/Demo/Trot$** `gazebo ${PACER_MODEL_PATH}/links/model.world`
 
 Gazebo will see that the model file `${PACER_MODEL_PATH}/links/model.sdf` uses to controller `libPacerGazeboPlugin.so`, it will find this controller in directory `${GAZEBO_PLUGIN_PATH}/` which was exported by running `setup.sh`.
 
