@@ -8,7 +8,7 @@ The template for a plugin is described in: `${PACER_HOME}/Plugin/Component/plugi
 
 All plugins are of the form:
 
-```
+```c++
 #include "plugin.h"
 
 void loop(){
@@ -30,7 +30,7 @@ void setup(){
 
 `Pacer` is made aware of plugin names, file-paths, and parameters by reading the `vars.xml` file in your working directory.  First, it determines which plugins to load and use based on the `<plugin>` tag
 
-```
+```xml
 <plugins type="string vector">
   plugin1
   plugin2
