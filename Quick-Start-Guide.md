@@ -1,4 +1,5 @@
-## Quick start to using Pacer
+# Quick start to using Pacer
+## Building
     mkdir release; cd release;
 
 If [Ravelin](http://positronicslab.github.io/Ravelin/) and [Moby](http://positronicslab.github.io/Moby/) are *installed* on your system:
@@ -40,7 +41,7 @@ Write the environment paths into the demo XML files: (*NOTE:* this command write
 
     ${PACER_SCRIPT_PATH}/setup-tests.sh *.in
 
-## Moby Demo
+#### starting in Moby:
 
 then start *Moby* while pointing at the *Pacer* Moby simulator plugin:
  
@@ -48,11 +49,15 @@ then start *Moby* while pointing at the *Pacer* Moby simulator plugin:
 
 This will start the robot `R. Links` 'trotting' on a plane in the *Moby* simulator with visualization turned on.
 
-## Gazebo Demo
+#### starting in Gazebo:
 
-then start *Moby* while pointing at the *Pacer* Moby simulator plugin:
+then start *Gazebo* while pointing at the links world file:
  
     gazebo ${PACER_MODEL_PATH}/links/model.world
+
+Gazebo will see that the model file `${PACER_MODEL_PATH}/links/model.sdf` uses to controller `libPacerGazeboPlugin.so`, it will find this controller in directory `${GAZEBO_PLUGIN_PATH}/` which was exported by running `setup.sh`.
+
+*  NOTE: This could be built as `libPacerGazeboPlugin.dylib` on an OSX system be sure to change the name of the plugin in `${PACER_MODEL_PATH}/links/model.sdf` if Gazebo can't find any model plugin.
 
 This will start the robot `R. Links` 'trotting' on a plane in the *Gazebo* simulator.
 
