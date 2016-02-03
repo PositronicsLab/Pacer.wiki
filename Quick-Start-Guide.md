@@ -40,10 +40,20 @@ Write the environment paths into the demo XML files: (*NOTE:* this command write
 
     ${PACER_SCRIPT_PATH}/setup-tests.sh *.in
 
+## Moby Demo
+
 then start *Moby* while pointing at the *Pacer* Moby simulator plugin:
  
     moby-driver -r -s=0.001 -p=${PACER_SIMULATOR_PATH}/libPacerMobyPlugin.so model.xml
 
 This will start the robot `R. Links` 'trotting' on a plane in the *Moby* simulator with visualization turned on.
+
+## Gazebo Demo
+
+then start *Moby* while pointing at the *Pacer* Moby simulator plugin:
+ 
+    gazebo ${PACER_MODEL_PATH}/links/model.world
+
+This will start the robot `R. Links` 'trotting' on a plane in the *Gazebo* simulator.
 
 *NOTE:* `Pacer` will read the file `vars.xml` in the working directory on startup.  This file sets parameters in all controller plugins, as well as telling `Pacer` which plugins to load. 
