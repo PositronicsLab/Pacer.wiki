@@ -61,7 +61,7 @@ To add a new plugin:
 *   Create a new `plugin.cpp` in `${PACER_HOME}/Plugin/Component/` and run `cmake` again to add it to Pacer's build OR compile your own plugin while linking to Pacer, and Ravelin.
 *   To make Pacer run the plugin add your plugin's name to `plugins` in the `vars.xml` file in your working directory and point to the compiled library with the `file` tag.
 *   Add the your plugin's necessary variables to the `vars.xml` file in your working directory under the `<plugin's name>` tag.
-  - Variable types: `(<variable_name type="TYPE"> VALUE <variable_name>)`
+  - Variable types: `(<variable_name type="TYPE"> VALUE </variable_name>)`
     - VALUE contains information for the variable of the described type.
     - TYPEs can be: `bool`, `int`, `double`, `string`, `bool vector`, `int vector`, `double vector`, `string vector`, and `file`
       - `file` is a special case.  It will import all variables in the filename.xml at `path/filename.xml` equal to `VALUE` (relative to the working directory if no leading `/`).  The variables are imported under the same tag as `variable_name`.  The `variable_name` for tags with `type="file"` are discarded.
