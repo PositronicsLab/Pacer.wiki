@@ -14,7 +14,8 @@ Component plugins do not pass messages (data) to each other.  Instead, each *Com
 
 An example of the data passing system at work: each of the following processes is run in order:
 
-SENSORS: 
+**SENSORS: **
+
   *Writes:* `generalized_value(Robot::position)`, `generalized_value(Robot::velocity)`, `generalized_value(Robot::acceleration)`, `generalized_value(Robot::load)`.
 
 1. `center-of-mass` component plugin:
@@ -49,11 +50,8 @@ SENSORS:
 
   *Writes:* `generalized_joint_value(Robot::load_goal)`
 
-Apply commands to SIMULATION: 
+**Apply commands to SIMULATION: **
+
   *Reads:* `generalized_value(Robot::load_goal)`.
-
-
-then the 
-
 
 All data is stored by name in a map structure in Pacer.  Use the get_data<type> / set_data<type> functions 
